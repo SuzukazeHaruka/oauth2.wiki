@@ -1,20 +1,31 @@
-
 ### 创建oauth2的官方数据库MySql版本
-` DROP TABLE IF EXISTS `oauth_access_token`;
 
-CREATE TABLE `oauth_access_token` (
-  `token_id` varchar(256) DEFAULT NULL,
-  `token` blob,
-  `authentication_id` varchar(48) NOT NULL,
-  `user_name` varchar(256) DEFAULT NULL,
-  `client_id` varchar(256) DEFAULT NULL,
-  `authentication` blob,
-  `refresh_token` varchar(256) DEFAULT NULL,
-  PRIMARY KEY (`authentication_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+##	oauth_access_token
 
-/*Data for the table `oauth_access_token` */
+ `DROP TABLE IF EXISTS oauth_access_token;`
 
+```
+CREATE TABLE oauth_access_token (`
+  `token_id varchar(256) DEFAULT NULL,`
+  `token blob,`
+  `authentication_id varchar(48) NOT NULL,`
+  `user_name varchar(256) DEFAULT NULL,`
+  `client_id varchar(256) DEFAULT NULL,`
+  `authentication blob,`
+  `refresh_token varchar(256) DEFAULT NULL,`
+  `PRIMARY KEY (authentication_id)`
+`) ENGINE=InnoDB DEFAULT CHARSET=utf8;`
+
+`/*Data for the table oauth_access_token */`
+
+
+```
+
+
+
+## `oauth_approvals`
+
+```
 /*Table structure for table `oauth_approvals` */
 
 DROP TABLE IF EXISTS `oauth_approvals`;
@@ -29,9 +40,15 @@ CREATE TABLE `oauth_approvals` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 /*Data for the table `oauth_approvals` */
+```
+
+
+
+## `oauth_client_details`
 
 /*Table structure for table `oauth_client_details` */
 
+```
 DROP TABLE IF EXISTS `oauth_client_details`;
 
 CREATE TABLE `oauth_client_details` (
@@ -50,11 +67,11 @@ CREATE TABLE `oauth_client_details` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 /*Data for the table `oauth_client_details` */
+```
 
-insert  into `oauth_client_details`(`client_id`,`resource_ids`,`client_secret`,`scope`,`authorized_grant_types`,`web_server_redirect_uri`,`authorities`,`access_token_validity`,`refresh_token_validity`,`additional_information`,`autoapprove`) values ('app',NULL,'app','app','password,refresh_token',NULL,NULL,NULL,NULL,NULL,NULL),('XcWebApp',NULL,'$2a$10$9bEpZ/hWRQxyr5hn5wHUj.jxFpIrnOmBcWlE/g/0Zp3uNxt9QTh/S','app','authorization_code,password,refresh_token,client_credentials',NULL,NULL,43200,43200,NULL,NULL);
+## `oauth_client_token`
 
-/*Table structure for table `oauth_client_token` */
-
+```
 DROP TABLE IF EXISTS `oauth_client_token`;
 
 CREATE TABLE `oauth_client_token` (
@@ -67,9 +84,13 @@ CREATE TABLE `oauth_client_token` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 /*Data for the table `oauth_client_token` */
+```
 
 /*Table structure for table `oauth_code` */
 
+## oauth_code
+
+```
 DROP TABLE IF EXISTS `oauth_code`;
 
 CREATE TABLE `oauth_code` (
@@ -80,7 +101,11 @@ CREATE TABLE `oauth_code` (
 /*Data for the table `oauth_code` */
 
 /*Table structure for table `oauth_refresh_token` */
+```
 
+## `oauth_refresh_token`
+
+```
 DROP TABLE IF EXISTS `oauth_refresh_token`;
 
 CREATE TABLE `oauth_refresh_token` (
@@ -88,4 +113,5 @@ CREATE TABLE `oauth_refresh_token` (
   `token` blob,
   `authentication` blob
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
- `
+```
+
