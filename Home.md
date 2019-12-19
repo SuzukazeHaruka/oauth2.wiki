@@ -1,6 +1,6 @@
 
-###创建oauth2的官方数据库MySql版本
-`DROP TABLE IF EXISTS `oauth_access_token`;
+### 创建oauth2的官方数据库MySql版本
+` DROP TABLE IF EXISTS `oauth_access_token`;
 
 CREATE TABLE `oauth_access_token` (
   `token_id` varchar(256) DEFAULT NULL,
@@ -88,4 +88,4 @@ CREATE TABLE `oauth_refresh_token` (
   `token` blob,
   `authentication` blob
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-`
+ `
